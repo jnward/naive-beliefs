@@ -1,0 +1,17 @@
+model: gpt2-small
+window_len_bpe: 192
+remove_lead_paragraph: true
+nb:
+  features: gpt2_bpe_unigram
+  alpha: 1.0
+  temperature: 1.0
+train:
+  ridge_alpha_grid: [0.001, 0.01, 0.1]
+  batch_tokens: 4096
+eval:
+  delta_llr_quantile: 0.75
+paths:
+  data_dir: data/
+  acts_dir: acts/
+  figs_dir: figs/
+  reports_dir: reports/
